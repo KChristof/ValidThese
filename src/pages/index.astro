@@ -29,7 +29,7 @@ const faqLd = {
           <a class="btn btn--wa" href={whatsapp()} target="_blank" rel="noopener">Écrire sur WhatsApp</a>
           <a class="btn btn--line" href="#parcours">Où en êtes-vous ?</a>
         </div>
-        <p class="hero__note">Premier échange gratuit · devis adapté au budget étudiant · données confidentielles</p>
+        <p class="hero__note">Premier échange gratuit · <a href={contact.tarifs} target="_blank" rel="noopener">Prix affichés</a> · Données confidentielles</p>
       </div>
       <HeroTable />
     </div>
@@ -84,7 +84,7 @@ const faqLd = {
     <div class="wrap">
       <div class="head2">
         <h2>Trois formules, un devis sur mesure</h2>
-        <p class="lead">Le tarif dépend du volume de données et des analyses prévues. Décrivez votre sujet, nous vous répondons avec un devis précis.</p>
+        <p class="lead">Le tarif dépend du volume de données et des analyses prévues. Décrivez votre sujet, nous vous répondons avec un devis précis. <a href={contact.tarifs} target="_blank" rel="noopener">Voir les prix de départ</a>.</p>
       </div>
       <div class="of">
         {offers.map((o) => (
@@ -139,7 +139,7 @@ const faqLd = {
         <p class="lead">Une autre question&nbsp;? Posez-la sur <a href={whatsapp()} target="_blank" rel="noopener">WhatsApp</a> ou à <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
       </div>
       <div class="faq">
-        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.link && <> <a href={f.link.href} target="_blank" rel="noopener">{f.link.label}</a></>}</p></details>)}
       </div>
     </div>
   </section>
