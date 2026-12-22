@@ -6,6 +6,8 @@ export const contact = {
   phoneIntl: '2250152714898',
   city: 'Abidjan, Côte d’Ivoire',
   cebistats: 'https://cebistats.com',
+  tarifs: 'https://cebistats.com/tarifs',
+  confidentialite: 'https://cebistats.com/confidentialite',
 };
 
 export const whatsapp = (text = 'Bonjour ValidThèse, je voudrais de l’aide pour ma thèse.') =>
@@ -146,7 +148,8 @@ export const faq = [
   },
   {
     q: 'Combien cela coûte-t-il ?',
-    a: 'Le tarif dépend du volume de données et des analyses demandées. Le premier échange est gratuit : décrivez votre sujet et l’état de vos données, nous vous envoyons un devis adapté au budget étudiant.',
+    a: 'Nos prix de départ sont affichés : à partir de 75 000 FCFA pour un mémoire et de 100 000 FCFA pour une thèse. Le montant définitif dépend du volume de données et des analyses demandées. Le premier échange est gratuit et vous recevez un devis avant tout engagement.',
+    link: { href: 'https://cebistats.com/tarifs', label: 'Voir les tarifs' },
   },
 ];
 
