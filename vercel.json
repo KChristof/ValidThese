@@ -7,6 +7,12 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "validthese-site.vercel.app" }],
+      "destination": "https://validthese.cebistats.com/:path*",
+      "permanent": true
     }
   ],
   "trailingSlash": false

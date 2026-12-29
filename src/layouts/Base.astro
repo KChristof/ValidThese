@@ -31,8 +31,7 @@ const org = {
   logo: 'https://validthese.cebistats.com/logo-cb.png',
   email: contact.email,
   telephone: '+' + contact.phoneIntl,
-  address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' },
-  areaServed: 'CI',
+  areaServed: { '@type': 'Country', name: 'Côte d’Ivoire' },
   parentOrganization: { '@type': 'Organization', name: 'CEBI Stats', url: contact.cebistats },
 };
 ---
