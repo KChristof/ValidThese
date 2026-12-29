@@ -123,6 +123,7 @@ export const journal = [
   { l: '005, âge', t: '270 → 27, corrigé après retour à la fiche' },
   { l: '003, Hb', t: '104 g/L → 10,4 g/dL, unité vérifiée sur la fiche' },
   { l: '004, âge, et 005, fer', t: 'laissés manquants, information introuvable' },
+  { l: 'Décimales harmonisées', t: '11.2 → 11,2 ; 9.4 → 9,4' },
   { l: 'Codages harmonisés', t: 'f, Féminin → F ; Oui → oui ; NON, Non → non' },
 ];
 
