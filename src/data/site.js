@@ -99,6 +99,16 @@ export const stages = [
   },
 ];
 
+// Corrections faites entre la base brute et le tableau de src/components/BeforeAfter.astro
+export const journal = [
+  { l: '003', t: 'doublon retiré' },
+  { l: '002, âge', t: '« 24ans » → 24' },
+  { l: '005, âge', t: '270 → 27, corrigé après retour à la fiche' },
+  { l: '003, Hb', t: '104 g/L → 10,4 g/dL, unité vérifiée sur la fiche' },
+  { l: '004, âge, et 005, fer', t: 'laissés manquants, information introuvable' },
+  { l: 'Codages harmonisés', t: 'f, Féminin → F ; Oui → oui ; NON, Non → non' },
+];
+
 export const offers = [
   {
     name: 'Analyse',

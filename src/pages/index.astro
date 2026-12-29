@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeroTable from '../components/HeroTable.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
-import { stages, offers, faq, degrees, contact, whatsapp } from '../data/site.js';
+import { stages, journal, offers, faq, degrees, contact, whatsapp } from '../data/site.js';
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -79,6 +79,10 @@ const faqLd = {
         <p class="ba-grid__hint">Faites glisser le curseur pour comparer.</p>
       </div>
       <BeforeAfter />
+    </div>
+    <div class="wrap journal">
+      <h3>Journal des corrections de cet exemple</h3>
+      <ul>{journal.map((j) => <li><strong>{j.l}</strong> : {j.t}</li>)}</ul>
     </div>
   </section>
 
@@ -277,6 +281,9 @@ const faqLd = {
   /* Avant / après */
   .ba-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
   .ba-grid__hint { font-size: .9rem; color: var(--muted); font-style: italic; }
+  .journal { margin-top: clamp(36px, 5vw, 56px); }
+  .journal ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 5vw, 64px); }
+  .journal li { padding: 12px 0; border-top: 1px solid var(--line); font-size: .97rem; }
 
   /* Formules */
   .of { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 8px; }
@@ -333,7 +340,7 @@ const faqLd = {
   @media (max-width: 560px) {
     .st__tabs { grid-template-columns: 1fr; }
     .st__tabs button { padding: 14px 0; }
-    .eth__cols, .ct__row { grid-template-columns: 1fr; }
+    .eth__cols, .ct__row, .journal ul { grid-template-columns: 1fr; }
     .btn-row .btn { flex: 1 1 100%; }
     .ct__list div { grid-template-columns: 90px 1fr; }
   }
