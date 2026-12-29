@@ -115,6 +115,7 @@ export const journal = [
   { l: '005, age', t: '270 → 27, corrected after going back to the form' },
   { l: '003, Hb', t: '104 g/L → 10.4 g/dL, unit checked on the form' },
   { l: '004, age, and 005, iron', t: 'left missing, information not available' },
+  { l: 'Decimals harmonised', t: '11,2 → 11.2; 9,4 → 9.4' },
   { l: 'Coding harmonised', t: 'f, Female → F; Yes → yes; NO, No → no' },
 ];
 
