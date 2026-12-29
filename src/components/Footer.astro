@@ -1,30 +1,32 @@
 ---
-import { contact, whatsapp, guides } from '../data/site.js';
+import { donnees } from '../data/donnees.js';
+import { langueDe } from '../lib/langue.js';
+const { contact, whatsapp, guides, textes: { deuxPoints, pied: t } } = donnees(langueDe(Astro.url.pathname));
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
   <div class="wrap ft__grid">
     <div class="ft__brand">
       <span class="ft__logo"><img src="/logo-cb.svg" alt="" width="34" height="38" /></span>
-      <p><strong>ValidThèse</strong> est le service de <a href={contact.cebistats} target="_blank" rel="noopener">CEBI Stats</a> dédié aux thèses et mémoires en sciences de la santé.</p>
+      <p><strong>ValidThèse</strong>{t.marque[0]}<a href={contact.cebistats} target="_blank" rel="noopener">CEBI Stats</a>{t.marque[1]}</p>
     </div>
     <div>
-      <h2>Contact</h2>
+      <h2>{t.contact}</h2>
       <ul>
-        <li><a href={whatsapp()} target="_blank" rel="noopener">WhatsApp : {contact.phoneDisplay}</a></li>
+        <li><a href={whatsapp()} target="_blank" rel="noopener">WhatsApp{deuxPoints} {contact.phoneDisplay}</a></li>
         <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li>{contact.city}</li>
       </ul>
     </div>
     <div>
-      <h2>Guides gratuits</h2>
-      <ul>{guides.map((g) => <li><a href={g.href} target="_blank" rel="noopener">{g.t}</a></li>)}</ul>
+      <h2>{t.guides}</h2>
+      <ul>{guides.map((g) => <li><a href={g.href} hreflang="fr" target="_blank" rel="noopener">{g.t}</a></li>)}</ul>
     </div>
   </div>
   <div class="wrap ft__legal">
     <span>© {year} CEBI Stats, Abidjan</span>
-    <span>Exemples de tableaux sur cette page : données fictives</span>
-    <a href={contact.confidentialite} target="_blank" rel="noopener">Confidentialité</a>
+    <span>{t.fictif}</span>
+    <a href={contact.confidentialite} target="_blank" rel="noopener">{t.confidentialite}</a>
   </div>
 </footer>
 
