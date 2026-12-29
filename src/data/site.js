@@ -1,4 +1,5 @@
 // Source unique des contenus de ValidThèse : modifier ici, la page suit.
+// Les textes anglais sont dans site-en.js : penser à y reporter toute modification de texte.
 
 export const contact = {
   email: 'contact@cebistats.com',
@@ -9,6 +10,9 @@ export const contact = {
   tarifs: 'https://cebistats.com/tarifs',
   confidentialite: 'https://cebistats.com/confidentialite',
 };
+
+// Prix de départ, écrits une seule fois pour les deux langues
+export const prix = { these: '100 000 FCFA', memoire: '75 000 FCFA' };
 
 export const whatsapp = (text = 'Bonjour ValidThèse, je voudrais de l’aide pour ma thèse.') =>
   `https://wa.me/${contact.phoneIntl}?text=${encodeURIComponent(text)}`;
@@ -99,7 +103,20 @@ export const stages = [
   },
 ];
 
-// Corrections faites entre la base brute et le tableau de src/components/BeforeAfter.astro
+// Base brute de la comparaison avant / après (données fictives) : N°, âge, sexe, Hb, fer.
+// Les cases signalées en rouge sont listées dans src/components/BeforeAfter.astro.
+export const baseBrute = [
+  ['001', '19', 'F', '9,8', 'non'],
+  ['002', '24ans', 'f', '11.2', 'Oui'],
+  ['003', '31', 'Féminin', '104', 'oui'],
+  ['003', '31', 'Féminin', '104', 'oui'],
+  ['004', '', 'F', '8,7', 'NON'],
+  ['005', '270', 'F', '10,9', '?'],
+  ['006', '28', 'F', '12,1', 'oui '],
+  ['007', '35', 'F', '9.4', 'Non'],
+];
+
+// Corrections faites sur cette base
 export const journal = [
   { l: '003', t: 'doublon retiré' },
   { l: '002, âge', t: '« 24ans » → 24' },
@@ -112,8 +129,8 @@ export const journal = [
 export const offers = [
   {
     name: 'Analyse',
-    price: 'À partir de 100 000 FCFA',
-    priceNote: 'ou à partir de 75 000 FCFA pour un mémoire',
+    price: `À partir de ${prix.these}`,
+    priceNote: `ou à partir de ${prix.memoire} pour un mémoire`,
     for: 'Vous avez une base et vous voulez des résultats fiables.',
     items: [
       'Nettoyage de la base de données',
@@ -178,7 +195,7 @@ export const faq = [
   },
   {
     q: 'Combien cela coûte-t-il ?',
-    a: 'Nos prix de départ sont affichés : à partir de 75 000 FCFA pour un mémoire et de 100 000 FCFA pour une thèse. Le montant définitif dépend du volume de données et des analyses demandées. Le premier échange est gratuit et vous recevez un devis avant tout engagement.',
+    a: `Nos prix de départ sont affichés : à partir de ${prix.memoire} pour un mémoire et de ${prix.these} pour une thèse. Le montant définitif dépend du volume de données et des analyses demandées. Le premier échange est gratuit et vous recevez un devis avant tout engagement.`,
     link: { href: 'https://cebistats.com/tarifs', label: 'Voir les tarifs' },
   },
 ];
@@ -199,3 +216,135 @@ export const guides = [
   { href: 'https://cebistats.com/blog/odds-ratio-risque-relatif-hazard-ratio', t: 'Odds ratio, risque relatif, hazard ratio : lequel choisir ?' },
   { href: 'https://cebistats.com/outils', t: '21 outils statistiques gratuits en ligne' },
 ];
+
+// Textes de la page, de l'en-tête et du pied de page
+export const textes = {
+  deuxPoints: ' :',
+  titre: 'ValidThèse | Analyse statistique des thèses en sciences de la santé, Abidjan',
+  description: 'Accompagnement statistique des thèses de médecine, pharmacie et odontostomatologie : protocole, taille d’échantillon, saisie, analyse SPSS, R ou Stata, préparation de la soutenance. Un service de CEBI Stats à Abidjan.',
+  organisation: {
+    nom: 'ValidThèse par CEBI Stats',
+    description: 'Accompagnement statistique des thèses en sciences de la santé : protocole, saisie, analyse, préparation de la soutenance.',
+  },
+  commun: {
+    aller: 'Aller au contenu',
+    waFlottant: 'Écrire à ValidThèse sur WhatsApp',
+  },
+  entete: {
+    accueil: 'ValidThèse, accueil',
+    par: 'par CEBI Stats',
+    navigation: 'Navigation principale',
+    bouton: 'Présenter ma thèse',
+    ouvrir: 'Ouvrir le menu',
+    fermer: 'Fermer le menu',
+    langue: 'Langue : français. Changer de langue',
+  },
+  hero: {
+    lieu: 'Médecine · Pharmacie · Odontostomatologie',
+    h1: 'Des résultats de thèse que vous saurez défendre.',
+    texte: 'Du protocole à la soutenance, nous prenons en charge la partie statistique de votre thèse et nous vous expliquons chaque résultat. Vous restez l’auteur, vous arrivez devant le jury en sachant ce que disent vos chiffres.',
+    whatsapp: 'Écrire sur WhatsApp',
+    etapes: 'Où en êtes-vous ?',
+    gratuit: 'Premier échange gratuit',
+    prix: 'Prix affichés',
+    confidentiel: 'Données confidentielles',
+  },
+  // Tableau commenté de l'accueil : les chiffres sont dans src/components/HeroTable.astro
+  tableau: {
+    numero: 'Tableau III',
+    titre: 'Facteurs associés à l’anémie pendant la grossesse (n = 312)',
+    colonnes: ['Variable', 'n (%)', 'ORa [IC 95 %]', 'p'],
+    lignes: ['Âge < 20 ans', 'Parité ≥ 3', 'Sans supplémentation en fer', 'Moins de 4 CPN'],
+    source: 'ORa : odds ratio ajusté (régression logistique multivariée). Données fictives.',
+    jury: 'Ce que vous direz au jury',
+    notes: [
+      { k: 'Lire un odds ratio ajusté', t: 'À âge, parité et nombre de CPN égaux, les femmes sans supplémentation en fer ont environ 2,4 fois plus de chances d’être anémiées.' },
+      { k: 'Lire un intervalle de confiance', t: 'L’intervalle [0,8 – 2,3] contient 1 : l’association n’est pas significative. On ne peut pas conclure à un effet de la parité.' },
+      { k: 'Lire une valeur p', t: 'p = 0,024 < 0,05 : l’association est significative. La valeur p ne dit rien de sa force ; c’est l’odds ratio qui la mesure.' },
+    ],
+  },
+  parcours: {
+    h2: 'Où en êtes-vous dans votre thèse\u00a0?',
+    texte: 'Nous intervenons à n’importe quelle étape. Choisissez la vôtre pour voir ce que nous faisons.',
+    onglets: 'Étape de votre thèse',
+    recevez: 'Vous recevez :',
+    devis: 'Demander un devis pour cette étape',
+    essayer: 'À essayer gratuitement :',
+  },
+  avantApres: {
+    kicker: 'Avant / après',
+    h2: 'De la base Excel au tableau du manuscrit',
+    lead: 'Âges saisis « 24ans » ou « 270 », doublons, « oui », « Oui » et « OUI » comptés comme trois réponses : une base de thèse arrive rarement propre.',
+    texte: 'Chaque correction est notée dans un journal que vous recevez avec la base. Les tableaux suivent la présentation attendue dans les facultés de santé : titre numéroté, effectifs, pourcentages, une décimale.',
+    aide: 'Faites glisser le curseur pour comparer.',
+    journal: 'Journal des corrections de cet exemple',
+    avant: 'Avant',
+    avantLong: 'Avant : base Excel brute',
+    apres: 'Après',
+    apresLong: 'Après : tableau aux normes',
+    curseur: 'Faire glisser pour comparer avant et après',
+    fichier: 'base_these_FINAL_v2.xlsx',
+    entetes: ['N°', 'Age', 'Sexe', 'Hb', 'Fer'],
+    numero: 'Tableau I',
+    titre: 'Caractéristiques des participantes (n = 312)',
+    colonnes: ['Variable', 'Effectif', '%'],
+    lignes: ['Classe d’âge', '< 20 ans', '20 – 34 ans', '≥ 35 ans', 'Anémie (Hb < 11 g/dL)', 'Supplémentation en fer'],
+    source: 'Âge moyen : 26,4 ± 5,8 ans. Données fictives.',
+  },
+  formules: {
+    h2: 'Trois formules',
+    lead: 'Le tarif dépend du volume de données et des analyses prévues. Décrivez votre sujet, nous vous répondons avec un devis précis.',
+    lien: 'Voir les prix de départ',
+    drapeau: 'La plus complète',
+    demander: 'Demander cette formule',
+    message: (nom) => `Bonjour ValidThèse, je suis intéressé(e) par la formule « ${nom} » pour ma thèse.`,
+  },
+  regles: {
+    kicker: 'Nos règles',
+    h2: 'Votre thèse reste la vôtre',
+    lead: 'Un jury repère vite un étudiant qui ne comprend pas ses propres résultats. Notre travail est de vous rendre autonome sur votre analyse, pas de la faire à votre place sans explication.',
+    oui: 'Ce que nous faisons',
+    ouiListe: [
+      'Les analyses statistiques, avec la justification de chaque test',
+      'Une explication de chaque résultat, jusqu’à ce qu’il soit clair pour vous',
+      'L’aide à la description des résultats dans le manuscrit',
+      'La relecture méthodologique de votre discussion',
+    ],
+    non: 'Ce que nous ne faisons pas',
+    nonListe: [
+      'Rédiger votre discussion ou votre conclusion',
+      'Modifier des données pour obtenir un résultat significatif',
+      'Promettre une mention : elle dépend de votre travail et du jury',
+    ],
+  },
+  questions: {
+    h2: 'Questions d’étudiants',
+    avant: 'Une autre question\u00a0? Posez-la sur',
+    ou: 'ou à',
+  },
+  contact: {
+    h2: 'Votre thèse en quelques lignes',
+    lead: 'Votre sujet, l’état de vos données, votre date de soutenance. Nous répondons avec un devis.',
+    email: 'E-mail',
+    ville: 'Ville',
+    nom: 'Nom et prénom',
+    diplome: 'Diplôme',
+    soutenance: 'Soutenance prévue',
+    dates: ['Pas encore fixée', 'Dans plus de 3 mois', 'Dans 1 à 3 mois', 'Dans moins d’un mois'],
+    besoin: 'Votre sujet et votre besoin',
+    exemple: 'Ex. : thèse sur l’anémie chez la femme enceinte, 300 fiches saisies sur Excel, besoin des analyses et des tableaux.',
+    erreur: 'Indiquez votre nom et votre besoin.',
+    envoyerWa: 'Envoyer sur WhatsApp',
+    envoyerMail: 'Envoyer par e-mail',
+    note: 'Le formulaire ouvre WhatsApp ou votre messagerie avec votre message pré-rempli. Rien n’est enregistré sur ce site.',
+    // Message préparé par le formulaire
+    message: { bonjour: 'Bonjour ValidThèse,', nom: 'Nom :', diplome: 'Diplôme :', soutenance: 'Soutenance :', objet: 'Thèse :' },
+  },
+  pied: {
+    marque: [' est le service de ', ' dédié aux thèses et mémoires en sciences de la santé.'],
+    contact: 'Contact',
+    guides: 'Guides gratuits',
+    fictif: 'Exemples de tableaux sur cette page : données fictives',
+    confidentialite: 'Confidentialité',
+  },
+};

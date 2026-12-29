@@ -2,7 +2,7 @@
 
 Site de [validthese.cebistats.com](https://validthese.cebistats.com), le service de CEBI Stats dédié aux thèses et mémoires en sciences de la santé.
 
-Site statique [Astro](https://astro.build), une page, déployé sur Vercel (un push sur `main` part en production).
+Site statique [Astro](https://astro.build), une page en français (`/`) et en anglais (`/en`), déployé sur Vercel (un push sur `main` part en production).
 
 ## Développer
 
@@ -17,13 +17,22 @@ npm run build    # génère dist/
 | Contenu | Fichier |
 | --- | --- |
 | Coordonnées, étapes « Où en êtes-vous ? », liens vers les outils, journal des corrections, formules et prix, FAQ, guides | `src/data/site.js` |
-| Mise en page de l'accueil | `src/pages/index.astro` |
-| Tableau commenté de l'accueil | `src/components/HeroTable.astro` |
+| Textes de la page, de l'en-tête et du pied de page | `textes` dans `src/data/site.js` |
+| Textes anglais | `src/data/site-en.js` |
+| Mise en page de l'accueil, commune aux deux langues | `src/vues/Accueil.astro` |
+| Tableau commenté de l'accueil (chiffres) | `src/components/HeroTable.astro` |
 | Comparaison avant / après | `src/components/BeforeAfter.astro` |
 | Couleurs et typographie | `src/styles/global.css` |
 | Apparition des blocs au défilement | `src/lib/anime.js` |
 
 Le logo (`public/logo-cb.svg`) est le même que celui de cebistats.com. Après l'avoir modifié, régénérer les PNG avec `node scripts/make-images.mjs` (nécessite `sharp`).
+
+## Deux langues
+
+- La mise en page n'est écrite qu'une fois ; `src/data/donnees.js` donne les textes selon l'adresse de la page.
+- Après une modification de texte dans `site.js`, reporter la traduction dans `site-en.js`. Les prix (`prix`), adresses et coordonnées ne s'écrivent que dans `site.js`.
+- Adresses, balises hreflang et nombres à l'anglaise : `src/lib/langue.js`.
+- Les outils et les guides n'existent qu'en français : la page anglaise le signale par « (in French) ».
 
 ## Liens avec cebistats.com
 

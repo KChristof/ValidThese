@@ -1,8 +1,12 @@
 ---
+// Accueil, commun aux deux langues : les textes viennent de src/data/site.js et src/data/site-en.js
 import Base from '../layouts/Base.astro';
 import HeroTable from '../components/HeroTable.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
-import { stages, journal, offers, faq, degrees, contact, whatsapp } from '../data/site.js';
+import { donnees } from '../data/donnees.js';
+import { langueDe } from '../lib/langue.js';
+
+const { stages, journal, offers, faq, degrees, contact, whatsapp, textes: t } = donnees(langueDe(Astro.url.pathname));
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -10,26 +14,19 @@ const faqLd = {
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base
-  title="ValidThèse | Analyse statistique des thèses en sciences de la santé, Abidjan"
-  description="Accompagnement statistique des thèses de médecine, pharmacie et odontostomatologie : protocole, taille d’échantillon, saisie, analyse SPSS, R ou Stata, préparation de la soutenance. Un service de CEBI Stats à Abidjan."
-  jsonLd={faqLd}
->
+<Base title={t.titre} description={t.description} jsonLd={faqLd}>
   <!-- Accueil -->
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <p class="hero__place">Médecine · Pharmacie · Odontostomatologie</p>
-        <h1>Des résultats de thèse que vous saurez défendre.</h1>
-        <p class="hero__lead">
-          Du protocole à la soutenance, nous prenons en charge la partie statistique de votre thèse
-          et nous vous expliquons chaque résultat. Vous restez l’auteur, vous arrivez devant le jury en sachant ce que disent vos chiffres.
-        </p>
+        <p class="hero__place">{t.hero.lieu}</p>
+        <h1>{t.hero.h1}</h1>
+        <p class="hero__lead">{t.hero.texte}</p>
         <div class="btn-row">
-          <a class="btn btn--wa" href={whatsapp()} target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-          <a class="btn btn--line" href="#parcours">Où en êtes-vous ?</a>
+          <a class="btn btn--wa" href={whatsapp()} target="_blank" rel="noopener">{t.hero.whatsapp}</a>
+          <a class="btn btn--line" href="#parcours">{t.hero.etapes}</a>
         </div>
-        <p class="hero__note">Premier échange gratuit · <a href={contact.tarifs} target="_blank" rel="noopener">Prix affichés</a> · Données confidentielles</p>
+        <p class="hero__note">{t.hero.gratuit} · <a href={contact.tarifs} target="_blank" rel="noopener">{t.hero.prix}</a> · {t.hero.confidentiel}</p>
       </div>
       <HeroTable />
     </div>
@@ -39,11 +36,11 @@ const faqLd = {
   <section class="section section--white" id="parcours">
     <div class="wrap">
       <div class="head2">
-        <h2>Où en êtes-vous dans votre thèse&nbsp;?</h2>
-        <p class="lead">Nous intervenons à n’importe quelle étape. Choisissez la vôtre pour voir ce que nous faisons.</p>
+        <h2>{t.parcours.h2}</h2>
+        <p class="lead">{t.parcours.texte}</p>
       </div>
       <div class="st" data-st>
-        <div class="st__tabs" role="tablist" aria-label="Étape de votre thèse">
+        <div class="st__tabs" role="tablist" aria-label={t.parcours.onglets}>
           {stages.map((s, i) => (
             <button role="tab" id={`stt-${s.id}`} aria-controls={`st-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
               <span class="st__n">{i + 1}</span>{s.label}
@@ -55,12 +52,12 @@ const faqLd = {
             <div>
               <h3>{s.title}</h3>
               <p class="st__text">{s.text}</p>
-              <p class="st__get"><strong>Vous recevez :</strong> {s.get}</p>
-              <a class="btn btn--teal" href={whatsapp(s.msg)} target="_blank" rel="noopener">Demander un devis pour cette étape</a>
+              <p class="st__get"><strong>{t.parcours.recevez}</strong> {s.get}</p>
+              <a class="btn btn--teal" href={whatsapp(s.msg)} target="_blank" rel="noopener">{t.parcours.devis}</a>
             </div>
             <div>
               <ul class="st__do">{s.do.map((d) => <li>{d}</li>)}</ul>
-              <p class="st__tools"><span>À essayer gratuitement :</span> {s.tools.map((o) => <a href={o.href} target="_blank" rel="noopener">{o.t}</a>)}</p>
+              <p class="st__tools"><span>{t.parcours.essayer}</span> {s.tools.map((o) => <a href={o.href} hreflang="fr" target="_blank" rel="noopener">{o.t}</a>)}</p>
             </div>
           </div>
         ))}
@@ -72,17 +69,17 @@ const faqLd = {
   <section class="section" id="avant-apres">
     <div class="wrap ba-grid">
       <div class="ba-grid__txt">
-        <p class="kicker">Avant / après</p>
-        <h2>De la base Excel au tableau du manuscrit</h2>
-        <p class="lead">Âges saisis « 24ans » ou « 270 », doublons, « oui », « Oui » et « OUI » comptés comme trois réponses : une base de thèse arrive rarement propre.</p>
-        <p>Chaque correction est notée dans un journal que vous recevez avec la base. Les tableaux suivent la présentation attendue dans les facultés de santé : titre numéroté, effectifs, pourcentages, une décimale.</p>
-        <p class="ba-grid__hint">Faites glisser le curseur pour comparer.</p>
+        <p class="kicker">{t.avantApres.kicker}</p>
+        <h2>{t.avantApres.h2}</h2>
+        <p class="lead">{t.avantApres.lead}</p>
+        <p>{t.avantApres.texte}</p>
+        <p class="ba-grid__hint">{t.avantApres.aide}</p>
       </div>
       <BeforeAfter />
     </div>
     <div class="wrap journal">
-      <h3>Journal des corrections de cet exemple</h3>
-      <ul>{journal.map((j) => <li><strong>{j.l}</strong> : {j.t}</li>)}</ul>
+      <h3>{t.avantApres.journal}</h3>
+      <ul>{journal.map((j) => <li><strong>{j.l}</strong>{t.deuxPoints} {j.t}</li>)}</ul>
     </div>
   </section>
 
@@ -90,18 +87,18 @@ const faqLd = {
   <section class="section section--white" id="offres">
     <div class="wrap">
       <div class="head2">
-        <h2>Trois formules</h2>
-        <p class="lead">Le tarif dépend du volume de données et des analyses prévues. Décrivez votre sujet, nous vous répondons avec un devis précis. <a href={contact.tarifs} target="_blank" rel="noopener">Voir les prix de départ</a>.</p>
+        <h2>{t.formules.h2}</h2>
+        <p class="lead">{t.formules.lead} <a href={contact.tarifs} target="_blank" rel="noopener">{t.formules.lien}</a>.</p>
       </div>
       <div class="of">
         {offers.map((o) => (
           <article class:list={['of__col', { 'of__col--feat': o.featured }]}>
-            {o.featured && <p class="of__flag">La plus complète</p>}
+            {o.featured && <p class="of__flag">{t.formules.drapeau}</p>}
             <h3>{o.name}</h3>
             <p class="of__price">{o.price}{o.priceNote && <small>{o.priceNote}</small>}</p>
             <p class="of__for">{o.for}</p>
             <ul>{o.items.map((it) => <li>{it}</li>)}</ul>
-            <a class:list={['btn', o.featured ? 'btn--teal' : 'btn--line']} href={whatsapp(`Bonjour ValidThèse, je suis intéressé(e) par la formule « ${o.name} » pour ma thèse.`)} target="_blank" rel="noopener">Demander cette formule</a>
+            <a class:list={['btn', o.featured ? 'btn--teal' : 'btn--line']} href={whatsapp(t.formules.message(o.name))} target="_blank" rel="noopener">{t.formules.demander}</a>
           </article>
         ))}
       </div>
@@ -112,27 +109,18 @@ const faqLd = {
   <section class="section section--navy">
     <div class="wrap eth">
       <div>
-        <p class="kicker">Nos règles</p>
-        <h2>Votre thèse reste la vôtre</h2>
-        <p class="lead">Un jury repère vite un étudiant qui ne comprend pas ses propres résultats. Notre travail est de vous rendre autonome sur votre analyse, pas de la faire à votre place sans explication.</p>
+        <p class="kicker">{t.regles.kicker}</p>
+        <h2>{t.regles.h2}</h2>
+        <p class="lead">{t.regles.lead}</p>
       </div>
       <div class="eth__cols">
         <div>
-          <h3>Ce que nous faisons</h3>
-          <ul class="eth__yes">
-            <li>Les analyses statistiques, avec la justification de chaque test</li>
-            <li>Une explication de chaque résultat, jusqu’à ce qu’il soit clair pour vous</li>
-            <li>L’aide à la description des résultats dans le manuscrit</li>
-            <li>La relecture méthodologique de votre discussion</li>
-          </ul>
+          <h3>{t.regles.oui}</h3>
+          <ul class="eth__yes">{t.regles.ouiListe.map((l) => <li>{l}</li>)}</ul>
         </div>
         <div>
-          <h3>Ce que nous ne faisons pas</h3>
-          <ul class="eth__no">
-            <li>Rédiger votre discussion ou votre conclusion</li>
-            <li>Modifier des données pour obtenir un résultat significatif</li>
-            <li>Promettre une mention : elle dépend de votre travail et du jury</li>
-          </ul>
+          <h3>{t.regles.non}</h3>
+          <ul class="eth__no">{t.regles.nonListe.map((l) => <li>{l}</li>)}</ul>
         </div>
       </div>
     </div>
@@ -142,8 +130,8 @@ const faqLd = {
   <section class="section" id="questions">
     <div class="wrap faq-grid">
       <div>
-        <h2>Questions d’étudiants</h2>
-        <p class="lead">Une autre question&nbsp;? Posez-la sur <a href={whatsapp()} target="_blank" rel="noopener">WhatsApp</a> ou à <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        <h2>{t.questions.h2}</h2>
+        <p class="lead">{t.questions.avant} <a href={whatsapp()} target="_blank" rel="noopener">WhatsApp</a> {t.questions.ou} <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
       </div>
       <div class="faq">
         {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.link && <> <a href={f.link.href} target="_blank" rel="noopener">{f.link.label}</a></>}</p></details>)}
@@ -155,41 +143,36 @@ const faqLd = {
   <section class="section section--white" id="contact">
     <div class="wrap ct">
       <div>
-        <h2>Votre thèse en quelques lignes</h2>
-        <p class="lead">Votre sujet, l’état de vos données, votre date de soutenance. Nous répondons avec un devis.</p>
+        <h2>{t.contact.h2}</h2>
+        <p class="lead">{t.contact.lead}</p>
         <dl class="ct__list">
           <div><dt>WhatsApp</dt><dd><a href={whatsapp()} target="_blank" rel="noopener">{contact.phoneDisplay}</a></dd></div>
-          <div><dt>E-mail</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-          <div><dt>Ville</dt><dd>{contact.city}</dd></div>
+          <div><dt>{t.contact.email}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+          <div><dt>{t.contact.ville}</dt><dd>{contact.city}</dd></div>
         </dl>
       </div>
-      <form class="ct__form" data-form novalidate>
+      <form class="ct__form" data-form data-message={JSON.stringify(t.contact.message)} novalidate>
         <div class="ct__row">
-          <div class="field"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required /></div>
+          <div class="field"><label for="f-nom">{t.contact.nom}</label><input id="f-nom" name="nom" autocomplete="name" required /></div>
           <div class="field">
-            <label for="f-type">Diplôme</label>
+            <label for="f-type">{t.contact.diplome}</label>
             <select id="f-type" name="type">{degrees.map((d) => <option>{d}</option>)}</select>
           </div>
         </div>
         <div class="field">
-          <label for="f-date">Soutenance prévue</label>
-          <select id="f-date" name="date">
-            <option>Pas encore fixée</option>
-            <option>Dans plus de 3 mois</option>
-            <option>Dans 1 à 3 mois</option>
-            <option>Dans moins d’un mois</option>
-          </select>
+          <label for="f-date">{t.contact.soutenance}</label>
+          <select id="f-date" name="date">{t.contact.dates.map((d) => <option>{d}</option>)}</select>
         </div>
         <div class="field">
-          <label for="f-msg">Votre sujet et votre besoin</label>
-          <textarea id="f-msg" name="message" required placeholder="Ex. : thèse sur l’anémie chez la femme enceinte, 300 fiches saisies sur Excel, besoin des analyses et des tableaux."></textarea>
+          <label for="f-msg">{t.contact.besoin}</label>
+          <textarea id="f-msg" name="message" required placeholder={t.contact.exemple}></textarea>
         </div>
-        <p class="ct__err" role="alert" hidden>Indiquez votre nom et votre besoin.</p>
+        <p class="ct__err" role="alert" hidden>{t.contact.erreur}</p>
         <div class="btn-row">
-          <button type="submit" class="btn btn--wa" data-via="wa">Envoyer sur WhatsApp</button>
-          <button type="submit" class="btn btn--line" data-via="mail">Envoyer par e-mail</button>
+          <button type="submit" class="btn btn--wa" data-via="wa">{t.contact.envoyerWa}</button>
+          <button type="submit" class="btn btn--line" data-via="mail">{t.contact.envoyerMail}</button>
         </div>
-        <p class="ct__note">Le formulaire ouvre WhatsApp ou votre messagerie avec votre message pré-rempli. Rien n’est enregistré sur ce site.</p>
+        <p class="ct__note">{t.contact.note}</p>
       </form>
     </div>
   </section>
@@ -218,6 +201,7 @@ const faqLd = {
   // Formulaire : ouvre WhatsApp ou la messagerie, sans rien envoyer à un serveur
   const form = document.querySelector<HTMLFormElement>('[data-form]');
   if (form) {
+    const m = JSON.parse(form.dataset.message!);
     const err = form.querySelector<HTMLElement>('.ct__err')!;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -227,9 +211,9 @@ const faqLd = {
       const msg = String(d.get('message') ?? '').trim();
       if (!nom || !msg) { err.hidden = false; return; }
       err.hidden = true;
-      const body = `Bonjour ValidThèse,\n\nNom : ${nom}\nDiplôme : ${d.get('type')}\nSoutenance : ${d.get('date')}\n\n${msg}`;
+      const body = `${m.bonjour}\n\n${m.nom} ${nom}\n${m.diplome} ${d.get('type')}\n${m.soutenance} ${d.get('date')}\n\n${msg}`;
       if (via === 'mail') {
-        location.href = `mailto:contact@cebistats.com?subject=${encodeURIComponent(`Thèse : ${d.get('type')} (${nom})`)}&body=${encodeURIComponent(body)}`;
+        location.href = `mailto:contact@cebistats.com?subject=${encodeURIComponent(`${m.objet} ${d.get('type')} (${nom})`)}&body=${encodeURIComponent(body)}`;
       } else {
         window.open(`https://wa.me/2250152714898?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
       }

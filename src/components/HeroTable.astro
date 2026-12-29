@@ -1,33 +1,36 @@
 ---
 // Tableau de résultats fictif, commenté ligne par ligne comme on le ferait devant le jury.
+// Les chiffres sont ici, les textes dans site.js et site-en.js (textes.tableau).
+import { donnees } from '../data/donnees.js';
+import { langueDe, nombrePour } from '../lib/langue.js';
+const lang = langueDe(Astro.url.pathname);
+const N = nombrePour(lang);
+const { deuxPoints, tableau: t } = donnees(lang).textes;
 const rows = [
-  { v: 'Âge < 20 ans', n: '38 (12,2)', or: '1,9 [1,1 – 3,4]', p: '0,024' },
-  { v: 'Parité ≥ 3', n: '96 (30,8)', or: '1,4 [0,8 – 2,3]', p: '0,210' },
-  { v: 'Sans supplémentation en fer', n: '121 (38,8)', or: '2,4 [1,5 – 3,9]', p: '< 0,001' },
-  { v: 'Moins de 4 CPN', n: '143 (45,8)', or: '1,7 [1,0 – 2,8]', p: '0,041' },
+  { n: '38 (12,2)', or: '1,9 [1,1 – 3,4]', p: '0,024' },
+  { n: '96 (30,8)', or: '1,4 [0,8 – 2,3]', p: '0,210' },
+  { n: '121 (38,8)', or: '2,4 [1,5 – 3,9]', p: '< 0,001' },
+  { n: '143 (45,8)', or: '1,7 [1,0 – 2,8]', p: '0,041' },
 ];
-const notes = [
-  { row: 2, k: 'Lire un odds ratio ajusté', t: 'À âge, parité et nombre de CPN égaux, les femmes sans supplémentation en fer ont environ 2,4 fois plus de chances d’être anémiées.' },
-  { row: 1, k: 'Lire un intervalle de confiance', t: 'L’intervalle [0,8 – 2,3] contient 1 : l’association n’est pas significative. On ne peut pas conclure à un effet de la parité.' },
-  { row: 0, k: 'Lire une valeur p', t: 'p = 0,024 < 0,05 : l’association est significative. La valeur p ne dit rien de sa force ; c’est l’odds ratio qui la mesure.' },
-];
+const lignes = [2, 1, 0]; // ligne du tableau commentée par chaque note
+const notes = t.notes.map((n, i) => ({ ...n, row: lignes[i] }));
 ---
 <figure class="ht" data-ht data-i="0">
   <div class="ht__sheet">
-    <figcaption><strong>Tableau III</strong> : Facteurs associés à l’anémie pendant la grossesse (n = 312)</figcaption>
+    <figcaption><strong>{t.numero}</strong>{deuxPoints} {t.titre}</figcaption>
     <table>
-      <thead><tr><th>Variable</th><th>n (%)</th><th>ORa [IC 95 %]</th><th>p</th></tr></thead>
+      <thead><tr>{t.colonnes.map((c) => <th>{c}</th>)}</tr></thead>
       <tbody>
         {rows.map((r, i) => (
-          <tr data-row={i}><td>{r.v}</td><td>{r.n}</td><td>{r.or}</td><td>{r.p}</td></tr>
+          <tr data-row={i}><td>{t.lignes[i]}</td><td>{N(r.n)}</td><td>{N(r.or)}</td><td>{N(r.p)}</td></tr>
         ))}
       </tbody>
     </table>
-    <p class="ht__src">ORa : odds ratio ajusté (régression logistique multivariée). Données fictives.</p>
+    <p class="ht__src">{t.source}</p>
   </div>
 
   <div class="ht__note" aria-live="polite">
-    <p class="ht__label">Ce que vous direz au jury</p>
+    <p class="ht__label">{t.jury}</p>
     {notes.map((n, i) => (
       <div class="ht__msg" data-note={i} data-row={n.row} hidden={i !== 0}>
         <p class="ht__k">{n.k}</p>
