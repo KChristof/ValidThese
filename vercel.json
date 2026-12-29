@@ -9,6 +9,12 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "validthese-site.vercel.app" }],
+      "destination": "https://validthese.cebistats.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "validthese-site.vercel.app" }],
       "destination": "https://validthese.cebistats.com/:path*",
