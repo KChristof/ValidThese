@@ -83,7 +83,8 @@ export const stages = [
 export const offers = [
   {
     name: 'Analyse',
-    price: 'Sur devis',
+    price: 'À partir de 100 000 FCFA',
+    priceNote: 'ou à partir de 75 000 FCFA pour un mémoire',
     for: 'Vous avez une base et vous voulez des résultats fiables.',
     items: [
       'Nettoyage de la base de données',
@@ -101,7 +102,7 @@ export const offers = [
     items: [
       'Tout le contenu de la formule Analyse',
       'Analyses avancées si nécessaire (régression, survie)',
-      'Aide à la rédaction de la partie Résultats',
+      'Aide à la description de vos résultats',
       'Relecture méthodologique de votre discussion',
       'Diaporama de soutenance',
       'Préparation aux questions du jury',

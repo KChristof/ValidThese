@@ -83,15 +83,15 @@ const faqLd = {
   <section class="section section--white" id="offres">
     <div class="wrap">
       <div class="head2">
-        <h2>Trois formules, un devis sur mesure</h2>
+        <h2>Trois formules</h2>
         <p class="lead">Le tarif dépend du volume de données et des analyses prévues. Décrivez votre sujet, nous vous répondons avec un devis précis. <a href={contact.tarifs} target="_blank" rel="noopener">Voir les prix de départ</a>.</p>
       </div>
       <div class="of">
         {offers.map((o) => (
           <article class:list={['of__col', { 'of__col--feat': o.featured }]}>
-            {o.featured && <p class="of__flag">La plus demandée</p>}
+            {o.featured && <p class="of__flag">La plus complète</p>}
             <h3>{o.name}</h3>
-            <p class="of__price">{o.price}</p>
+            <p class="of__price">{o.price}{o.priceNote && <small>{o.priceNote}</small>}</p>
             <p class="of__for">{o.for}</p>
             <ul>{o.items.map((it) => <li>{it}</li>)}</ul>
             <a class:list={['btn', o.featured ? 'btn--teal' : 'btn--line']} href={whatsapp(`Bonjour ValidThèse, je suis intéressé(e) par la formule « ${o.name} » pour ma thèse.`)} target="_blank" rel="noopener">Demander cette formule</a>
@@ -283,6 +283,7 @@ const faqLd = {
   .of__flag { position: absolute; top: -13px; left: clamp(24px, 3vw, 36px); margin: 0; padding: 3px 10px; border-radius: 3px; background: #8fd694; color: var(--navy-900); font-size: .8rem; font-weight: 700; }
   .of h3 { font-size: 1.5rem; margin-bottom: 4px; }
   .of__price { font-family: var(--display); font-stretch: 106%; font-weight: 600; color: var(--teal-700); margin-bottom: 10px; }
+  .of__price small { display: block; font: 500 .9rem/1.4 var(--sans); color: var(--muted); }
   .of__for { font-size: .97rem; color: var(--muted); min-height: 3em; }
   .of__col--feat .of__for { color: #b7c6d4; }
   .of ul { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
