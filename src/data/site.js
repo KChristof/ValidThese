@@ -18,9 +18,11 @@ export const nav = [
   { href: '#avant-apres', label: 'Avant / après' },
   { href: '#offres', label: 'Formules' },
   { href: '#questions', label: 'Questions' },
+  { href: 'https://cebistats.com/outils', label: 'Outils gratuits', ext: true },
 ];
 
 // « Où en êtes-vous ? » : chaque étape a son propre message WhatsApp pré-rempli.
+// tools : outils et guides gratuits de cebistats.com à essayer à cette étape.
 export const stages = [
   {
     id: 'sujet',
@@ -32,6 +34,10 @@ export const stages = [
       'Relecture de la fiche d’enquête : variables utiles, codage, biais à éviter',
       'Plan d’analyse statistique, à joindre au protocole',
       'Fiche numérique sur smartphone (KoboToolbox, ODK) si vous le souhaitez',
+    ],
+    tools: [
+      { t: 'Taille d’échantillon', href: 'https://cebistats.com/outils#taille-echantillon' },
+      { t: 'Nombre de sujets nécessaires', href: 'https://cebistats.com/outils/nombre-de-sujets' },
     ],
     get: 'Une note méthodologique et une fiche d’enquête prête pour le terrain.',
     msg: 'Bonjour ValidThèse, j’ai mon sujet de thèse et je voudrais de l’aide pour le protocole (échantillon, fiche d’enquête).',
@@ -47,6 +53,9 @@ export const stages = [
       'Double vérification sur un échantillon de fiches',
       'Dictionnaire des variables',
     ],
+    tools: [
+      { t: 'Check-list de nettoyage', href: 'https://cebistats.com/blog/nettoyer-base-de-donnees' },
+    ],
     get: 'Une base propre au format Excel, SPSS ou Stata, prête pour l’analyse.',
     msg: 'Bonjour ValidThèse, mes fiches de thèse sont remplies et je voudrais de l’aide pour la saisie.',
   },
@@ -61,6 +70,12 @@ export const stages = [
       'Tests (Chi-2, Student, ANOVA…), régression logistique, survie',
       'Séance d’explication des résultats, en visio ou en présentiel',
     ],
+    tools: [
+      { t: 'Quel test choisir ?', href: 'https://cebistats.com/outils#choix-du-test' },
+      { t: 'Chi-2', href: 'https://cebistats.com/outils/chi2' },
+      { t: 'Test t de Student', href: 'https://cebistats.com/outils/test-t-student' },
+      { t: 'Courbe de survie', href: 'https://cebistats.com/outils/kaplan-meier' },
+    ],
     get: 'Les tableaux et figures de votre partie Résultats, avec une note qui les explique.',
     msg: 'Bonjour ValidThèse, j’ai ma base de données de thèse sur Excel et je voudrais faire les analyses statistiques.',
   },
@@ -74,6 +89,10 @@ export const stages = [
       'Corrections statistiques demandées par le directeur de thèse',
       'Diaporama de soutenance : tableaux et graphiques lisibles à l’écran',
       'Entraînement aux questions du jury sur la méthode et les résultats',
+    ],
+    tools: [
+      { t: 'Refaire vos tests en ligne', href: 'https://cebistats.com/outils' },
+      { t: 'Odds ratio et risque relatif', href: 'https://cebistats.com/outils/odds-ratio-risque-relatif' },
     ],
     get: 'Un manuscrit cohérent, un diaporama clair et des réponses prêtes.',
     msg: 'Bonjour ValidThèse, ma soutenance approche et je voudrais faire vérifier mes analyses et préparer ma présentation.',
@@ -168,5 +187,5 @@ export const guides = [
   { href: 'https://cebistats.com/blog/taille-echantillon-these', t: 'Calculer la taille d’échantillon de sa thèse' },
   { href: 'https://cebistats.com/blog/rediger-resultats-these', t: 'Rédiger la partie Résultats d’une thèse' },
   { href: 'https://cebistats.com/blog/odds-ratio-risque-relatif-hazard-ratio', t: 'Odds ratio, risque relatif, hazard ratio : lequel choisir ?' },
-  { href: 'https://cebistats.com/outils', t: 'Outils gratuits : choix du test, taille d’échantillon' },
+  { href: 'https://cebistats.com/outils', t: '21 outils statistiques gratuits en ligne' },
 ];

@@ -58,7 +58,10 @@ const faqLd = {
               <p class="st__get"><strong>Vous recevez :</strong> {s.get}</p>
               <a class="btn btn--teal" href={whatsapp(s.msg)} target="_blank" rel="noopener">Demander un devis pour cette étape</a>
             </div>
-            <ul class="st__do">{s.do.map((d) => <li>{d}</li>)}</ul>
+            <div>
+              <ul class="st__do">{s.do.map((d) => <li>{d}</li>)}</ul>
+              <p class="st__tools"><span>À essayer gratuitement :</span> {s.tools.map((o) => <a href={o.href} target="_blank" rel="noopener">{o.t}</a>)}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -268,6 +271,8 @@ const faqLd = {
   .st__do li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--line); position: relative; }
   .st__do li:first-child { border-top: 1px solid var(--line); }
   .st__do li::before { content: ''; position: absolute; left: 4px; top: 20px; width: 12px; height: 7px; border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); }
+  .st__tools { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; font-size: .95rem; }
+  .st__tools span { color: var(--ink); font-weight: 600; }
 
   /* Avant / après */
   .ba-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
