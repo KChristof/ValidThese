@@ -57,8 +57,11 @@ import { nav, contact } from '../data/site.js';
 
   .nav { margin-left: auto; display: flex; align-items: center; gap: 18px; }
   .nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { display: block; white-space: nowrap; padding: 8px 11px; text-decoration: none; color: var(--text); font-weight: 500; font-size: .95rem; }
+  .nav ul a { display: block; white-space: nowrap; padding: 8px 11px; text-decoration: none; color: var(--text); font-weight: 500; font-size: .95rem; position: relative; }
   .nav ul a:hover { color: var(--navy); }
+  /* Soulignement qui se déploie depuis le centre (ordinateur) */
+  .nav ul a::before { content: ''; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 2px; background: var(--teal); transform: scaleX(0); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+  .nav ul a:hover::before { transform: scaleX(1); }
   .nav__ext a { color: var(--muted) !important; }
   .nav__ext a::after { content: ' ↗'; }
   .nav__cta { padding: 11px 18px; font-size: .93rem; }
@@ -81,6 +84,7 @@ import { nav, contact } from '../data/site.js';
     .is-open .nav { transform: none; opacity: 1; visibility: visible; }
     .nav ul { flex-direction: column; }
     .nav ul a { padding: 16px 0; font-family: var(--display); font-stretch: 108%; font-size: 1.5rem; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+    .nav ul a::before { display: none; }
     .nav__cta { padding: 16px; font-size: 1.05rem; }
   }
 </style>
